@@ -15,16 +15,6 @@ const cities = [
 ];
 const map = L.map('map',{worldCopyJump:true,zoomControl:true}).setView([20,10],2);
 // 実際のケッペン・ガイガー気候区分を表示
-const climateOverlay = L.imageOverlay(
-  './data/koppen-climate.png',
-  [[-90, -180], [90, 180]],
-  {
-    opacity: 0.85,
-    interactive: false
-  }
-);
-
-climateOverlay.addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const markers = [];
 let countryNames = {};
