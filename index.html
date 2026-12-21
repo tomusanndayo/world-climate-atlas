@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Climate Atlas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>World Climate Atlas</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="globe">🌍</span><div><strong>World Climate Atlas</strong><small>世界の気候を旅する</small></div></div>
+    <button id="legendToggle" class="icon-button" aria-label="凡例">凡例</button>
+  </header>
+  <main>
+    <section class="controls">
+      <label class="search"><span>⌕</span><input id="search" placeholder="国・都市を検索" autocomplete="off"></label>
+      <select id="climateFilter" aria-label="気候区分で絞り込み"><option value="">すべての気候区分</option></select>
+      <p class="hint">地図上の国をタップすると国別メモ、丸いマーカーをタップすると都市の気候情報が開きます。</p>
+    </section>
+    <section id="map" aria-label="世界地図"></section>
+    <section class="bottom-note"><span class="dot"></span> 地図・国境線はオンライン地図を使用します。メモはこの端末に保存されます。</section>
+  </main>
+
+  <dialog id="countryDialog">
+    <form method="dialog" class="dialog-head"><div><small>COUNTRY NOTE</small><h2 id="countryTitle">国のメモ</h2></div><button class="close" aria-label="閉じる">×</button></form>
+    <p class="dialog-sub">この国について覚えておきたいことを記録しよう。</p>
+    <textarea id="countryMemo" placeholder="例：気候、農業、地形、首都、入試で重要なポイント…"></textarea>
+    <div class="dialog-actions"><button id="deleteMemo" class="secondary" type="button">メモを削除</button><button id="saveMemo" class="primary" type="button">保存する</button></div>
+    <p id="saveStatus" class="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="cityDialog">
+    <form method="dialog" class="dialog-head"><div><small>CITY CLIMATE</small><h2 id="cityTitle">都市</h2></div><button class="close" aria-label="閉じる">×</button></form>
+    <div class="climate-card"><span id="cityCode" class="climate-code">Cfa</span><div><strong id="cityClimate">温暖湿潤気候</strong><small id="cityCountry">日本</small></div></div>
+    <p class="dialog-sub">都市の代表地点に付与したサンプル区分です。正式版では採用する気候データから自動判定します。</p>
+  </dialog>
+
+  <dialog id="legendDialog">
+    <form method="dialog" class="dialog-head"><div><small>KÖPPEN–GEIGER</small><h2>気候区分の凡例</h2></div><button class="close" aria-label="閉じる">×</button></form>
+    <div id="legendList" class="legend-list"></div>
+  </dialog>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
